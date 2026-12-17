@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>页面访问测试</title>
+<style>
+body{margin:0;background:#f8f6ed;color:#144235;display:grid;place-items:center;min-height:100vh;font:17px/1.6 system-ui,sans-serif}
+main{width:min(82vw,26rem);border-top:2px solid;padding:2rem 0}
+h1{font:600 2rem/1.45 serif;letter-spacing:.03em}
+button{background:#174c3c;color:white;font:inherit;padding:.8rem 1.6rem;border:0;border-radius:.35rem;cursor:pointer}
+small{letter-spacing:.12em}
+</style>
+<main><small>手机访问测试</small><h1 id="result" aria-live="polite">页面已打开</h1><p id="note">点击下方按钮，检查页面能否正常响应。</p>
+<button type="button" onclick="document.getElementById('result').textContent='测试成功';document.getElementById('note').textContent='页面加载和按钮交互均正常。';this.hidden=true">测试按钮</button>
+</main></html>
