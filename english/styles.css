@@ -793,4 +793,4 @@ body[data-lookup-mode="true"] :is(main, .masthead nav) :is(button,a,summary) { c
 }
 
 
-.sx-entry{position:relative;display:flex;gap:6px 28px;flex-wrap:wrap;padding:9px 5%;font:14px/1.5 system-ui,sans-serif;color:#e1f1ec;background:#103d34}.sx-entry a{color:white;text-decoration:underline}
+.sx-entry{grid-column:1/-1;position:relative;display:flex;gap:6px 28px;flex-wrap:wrap;padding:9px 5%;font:14px/1.5 system-ui,sans-serif;color:#e1f1ec;background:#103d34}.sx-entry a{color:white;text-decoration:underline}
