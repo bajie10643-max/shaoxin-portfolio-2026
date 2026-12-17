@@ -11,3 +11,11 @@ dialog .pan{max-height:72dvh;max-width:90vw;overflow:auto;overscroll-behavior:co
 .portrait{display:flex;align-items:center;gap:clamp(15px,2vw,26px);margin-bottom:22px}.portrait img{width:clamp(85px,10vw,126px);height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 18%;border-radius:50%;border:1px solid var(--rule)}.portrait h2{margin:.4rem 0 0;font-size:clamp(1.45rem,2.85vw,2.55rem)}
 
 .actions.quick{margin:24px 0 10px;flex-wrap:wrap}.quick .routejump{margin:0}.quick .btn{max-width:100%}
+
+.hero h2 a:hover{text-decoration:underline;text-underline-offset:7px}
+#roleNote{padding:.8rem 0 1.4rem;font-size:.95rem}
+#list .row:first-child{background:#e8eee3;box-shadow:inset 3px 0 var(--red);padding-inline:1rem}
+.paper,.flow{border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);margin:1.8rem 0;padding:2rem 0}
+.paper small,.flow small{color:var(--red);font-weight:600}.paper h2{font-size:clamp(1.45rem,3vw,2rem);max-width:22em;margin:1rem 0}.paper a{display:inline-block;margin:1rem 1rem 0 0}.paper p{overflow-wrap:anywhere}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}.flow h3{margin-top:.8rem}.basis{max-width:52em}
+@media(max-width:720px){.flow{grid-template-columns:1fr;gap:1.45rem}.paper,.flow{padding:1.4rem 0}.hero h2 a{font-size:clamp(1.05rem,5vw,1.4rem)}}

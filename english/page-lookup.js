@@ -136,7 +136,7 @@ globalThis.EnglishFlowPageLookup = (() => {
             if(saveWord(canonical)) { action.disabled=true; bilingual(action,"Saved","已存入"); }
           });
           if(saved(canonical)) {action.disabled=true;bilingual(action,"Saved","已存入");}
-          result.append(action);
+          voice.before(action);
         }
       }
       if(context)result.append(bilingual(element("p","","minor"),"In this passage","所在原文"),element("p",context.trim().slice(0,240),"dictionary-context"));
@@ -193,4 +193,21 @@ globalThis.EnglishFlowPageLookup = (() => {
   }
 
   return {englishEntry,termAt,mount};
+})();
+
+;(()=>{
+ const q=id=>document.getElementById(id);
+ q('try-office').addEventListener('click',()=>{
+  const query=q('dictionary-query');
+  query.value='office';
+  q('dictionary-form').requestSubmit();
+  query.blur();
+  const panel=q('dictionary-content');
+  const guide=document.createElement('p');
+  guide.className='sx-hint';
+  guide.append("试一试：存入 office，去词库勾选它，再选「单句中译英」练习。 ");
+  const a=document.createElement('a');a.href='#vocabulary';a.textContent='前往生词库 →';
+  a.onclick=()=>q('dictionary-close').click();
+  guide.append(a);panel.prepend(guide);
+ });
 })();

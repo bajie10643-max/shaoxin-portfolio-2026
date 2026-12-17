@@ -96,7 +96,7 @@
 @media(max-width:370px){.two{grid-template-columns:1fr}.tab{font-size:12px;padding:7px 4px}.demo-tag{font-size:10px}.topbar-inner{padding-inline:9px}}
 </style>
 </head>
-<body><div style="background:#103d34;color:#fff;padding:10px 5%;font:14px/1.6 system-ui,sans-serif;display:flex;gap:10px 28px;align-items:center;flex-wrap:wrap"><a style="color:white;text-decoration:underline" href="../index.html">← 返回作品集</a><a style="color:white" href="index.html">进入五步工作台 ↗</a><span>早期三屏原型 · 虚拟商品与看板数据，按钮仅演示交互。鞋底厚度为当时误列的待核验参数。</span></div>
+<body><div style="background:#103d34;color:#fff;padding:10px 5%;font:14px/1.6 system-ui,sans-serif;display:flex;gap:10px 28px;align-items:center;flex-wrap:wrap"><a style="color:white;text-decoration:underline" href="../index.html">← 返回作品集</a><a style="color:white" href="index.html">进入五步工作台 ↗</a><span>早期三屏原型 · 虚拟商品与看板数据，按钮仅演示交互。三个独立场景：拖鞋缺资料、保温杯退稿、六条模拟任务。</span></div>
 
 <div class="topbar">
   <div class="topbar-inner">
@@ -119,7 +119,7 @@
         <h1>商品资料 · DEMO-001</h1>
         <p>先确认事实，再让模型动笔。未知字段保持为空，不填“未知”“暂无”。</p>
       </div>
-      <button class="btn btn-ghost" onclick="toast('已保存草稿（原型示意）')">保存草稿</button>
+      <button class="btn btn-ghost" onclick="toast('原型示意，草稿不会保存')">保存草稿</button>
     </div>
     <div class="grid">
       <div class="card">
@@ -134,11 +134,11 @@
           <div class="field"><label>尺码范围</label><div class="val">36–41 码（具体尺码表未提供）</div></div>
           <div class="field missing"><label>重量</label><div class="val">（空）</div></div>
         </div>
-        <div class="field"><label>已确认参数</label><div class="val">1. 鞋底厚度约 2.5cm（供应商标注）<br>2. 鞋面带后跟，非半拖<br>3. 颜色：米白 / 燕麦棕</div></div>
+        <div class="field"><label>参数与来源</label><div class="val">1. 鞋底厚度约 2.5cm（供应商标注，待核验）<br>2. 鞋面带后跟，非半拖<br>3. 颜色：米白 / 燕麦棕</div></div>
         <div class="field"><label>不可宣称内容</label><div class="val">绝对防滑；永不摔倒；治疗脚痛；改善血液循环；抗菌率 99%；销量第一；全网最低价；孕妇/老人必备</div></div>
         <div class="actions">
           <button class="btn btn-primary" onclick="toast('资料完整性检查：缺少 2 项，将走「待补资料」分支')">检查资料完整性</button>
-          <button class="btn btn-ghost" onclick="switchScreen('s2')">查看已生成脚本</button>
+          <button class="btn btn-ghost" onclick="switchScreen('s2')">查看另一案例 · 保温杯审核</button>
         </div>
       </div>
       <div class="card">
@@ -147,7 +147,7 @@
         <div class="meter-label"><span>8 / 10 个关键字段</span><span>80%</span></div>
         <ul class="checklist">
           <li class="ok"><span class="ico">✓</span>商品名称、价格已填</li>
-          <li class="ok"><span class="ico">✓</span>已确认参数可追溯</li>
+          <li class="ok"><span class="ico">✓</span>参数与来源可追溯</li>
           <li class="ok"><span class="ico">✓</span>不可宣称清单已建立</li>
           <li class="miss"><span class="ico">!</span>重量未提供</li>
           <li class="miss"><span class="ico">!</span>具体尺码表未提供</li>
@@ -180,8 +180,8 @@
           </tbody>
         </table>
         <div class="actions">
-          <button class="btn btn-danger" onclick="toast('已退回修改，版本号 v1.1 → v1.2，原因已记录')">退回修改</button>
-          <button class="btn btn-ghost" onclick="toast('需要填写审核意见后才能通过（原型示意）')">通过</button>
+          <button class="btn btn-danger" onclick="toast('退回示意：删去未经证实的保温时长，再送审。此页不写入记录。')">退回修改</button>
+          <button class="btn btn-ghost" onclick="toast('无法通过：请先移除未核实的承诺。')">通过</button>
         </div>
       </div>
       <div class="card">
@@ -218,13 +218,13 @@
         <h1>记录与看板</h1>
         <p>每条内容有唯一编号和状态；指标只统计测试样本，不外推。</p>
       </div>
-      <button class="btn btn-ghost" onclick="toast('已导出 xlsx（原型示意）')">导出表格</button>
+      <button class="btn btn-ghost" onclick="toast('早期原型仅展示导出入口，没有生成文件。')">导出表格</button>
     </div>
     <div class="kpis">
       <div class="kpi"><div class="n">6</div><div class="l">内容任务</div><div class="s">条</div></div>
       <div class="kpi"><div class="n">60.0%</div><div class="l">审核通过率</div><div class="s">3 / 5</div></div>
       <div class="kpi"><div class="n">50.0%</div><div class="l">人工修改率</div><div class="s">3 / 6</div></div>
-      <div class="kpi"><div class="n">3.99%</div><div class="l">平均互动率</div><div class="s">测试值</div></div>
+      <div class="kpi"><div class="n">1 条</div><div class="l">待补资料</div><div class="s">收纳盒</div></div>
     </div>
     <div class="card">
       <h2><span class="dot"></span>内容任务</h2>

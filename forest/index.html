@@ -378,6 +378,9 @@
   <section class="panel active" id="panel-single">
     <div class="card">
       <h2>单株生物量计算</h2>
+<div style="margin:12px 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+<button type="button" class="btn btn-ghost" id="sx-example">载入福建杉木示例 · 12.4 cm</button>
+<span class="hint" id="sx-info" role="status">切换到福建一元模型，点击计算后对照地上和整株干重。</span></div>
       <p class="lede" id="s-guide"></p>
       <div class="grid" style="margin-top:16px;">
         <div><label for="s-species">树种 / 树种组</label><input id="s-species" type="search" list="s-species-list" autocomplete="off" placeholder="输入树种名称，如马尾松"><datalist id="s-species-list"></datalist></div>
@@ -3268,6 +3271,34 @@ function bindTabs(){
 }
 
 // ===================== 初始化 =====================
+function cancelSample(){
+ const b=document.getElementById('sx-example');
+ b.dataset.pending=''; b.textContent='载入福建杉木示例 · 12.4 cm';
+ document.getElementById('sx-info').textContent='切换到福建一元模型，点击计算后对照地上和整株干重。';
+}
+document.getElementById('panel-single').addEventListener('input',cancelSample);
+document.getElementById('s-clear').addEventListener('click',cancelSample);
+document.getElementById('sx-example').onclick=function(){
+ const field=id=>document.getElementById(id);
+ const occupied=['s-dbh','s-species','s-h'].some(id=>field(id).value.trim())||BATCH?.length;
+ if(occupied&&this.dataset.pending!=='yes'){
+   this.dataset.pending='yes';
+   this.textContent='确认载入示例';
+   field('sx-info').textContent='将替换单株输入并切换为福建一元模型。再次点击确认，或继续填写原表。';
+   return;
+ }
+ this.dataset.pending='';
+ this.textContent='载入福建杉木示例 · 12.4 cm';
+ const province=REGIONAL_FILES.find(x=>x.province.startsWith('福建')).province;
+ selectProvince(province);
+ switchLibraryModel(PROVINCE_MODELS.get(province).id);
+ field('s-clear').click();
+ field('s-species').value='杉木';
+ field('s-dbh').value='12.4';
+ field('s-species').dispatchEvent(new Event('input',{bubbles:true}));
+ field('sx-info').textContent='已载入福建杉木。点「计算」，对照地上干重约 26.52 kg、整株约 32.48 kg。';
+ field('s-calc').scrollIntoView({block:'center'});
+};
 document.getElementById('s-calc').onclick=function(){
   var sp=document.getElementById('s-species').value;
   var D=document.getElementById('s-dbh').value;
