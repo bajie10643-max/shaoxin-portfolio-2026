@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>电商内容工作台 · 交互原型</title>
+<style>
+  :root{
+    --bg:#f5f4fb; --card:#fff; --ink:#111827; --muted:#6b7280; --line:#e5e7eb;
+    --accent:#7C5CFF; --accent-soft:#f0edff; --warn:#b45309; --warn-bg:#fffbeb;
+    --danger:#b91c1c; --danger-bg:#fef2f2; --ok:#047857; --ok-bg:#ecfdf5;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  .topbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+  .topbar-inner{max-width:1180px;margin:0 auto;padding:0 24px;height:58px;display:flex;align-items:center;gap:28px}
+  .logo{font-weight:700;font-size:15px;letter-spacing:.2px}
+  .logo span{display:inline-block;width:22px;height:22px;border-radius:6px;background:var(--accent);color:#fff;text-align:center;line-height:22px;font-size:12px;margin-right:8px}
+  .tabs{display:flex;gap:4px;margin-left:12px}
+  .tab{border:0;background:none;padding:8px 14px;border-radius:8px;font-size:13.5px;color:var(--muted);cursor:pointer;font-family:inherit}
+  .tab:hover{background:#f8f7ff;color:var(--ink)}
+  .tab.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+  .demo-tag{margin-left:auto;font-size:12px;color:var(--warn);background:var(--warn-bg);border:1px solid #fde68a;padding:4px 10px;border-radius:999px}
+  .wrap{max-width:1180px;margin:0 auto;padding:24px 24px 60px}
+  .screen{display:none}
+  .screen.active{display:block}
+  .page-head{display:flex;align-items:flex-end;justify-content:space-between;margin:6px 0 18px}
+  .page-head h1{font-size:20px;letter-spacing:.3px}
+  .page-head p{font-size:12.5px;color:var(--muted);margin-top:4px}
+  .grid{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;align-items:start}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .card h2{font-size:14px;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+  .card h2 .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:11.5px;color:var(--muted);margin-bottom:5px}
+  .field .val{border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-size:13px;background:#fff;min-height:38px}
+  .field.missing .val{border-color:#f59e0b;background:var(--warn-bg);color:var(--warn)}
+  .field.missing label::after{content:"　缺";font-size:10px;color:var(--warn)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .checklist{list-style:none}
+  .checklist li{display:flex;gap:9px;font-size:12.5px;padding:7px 0;border-bottom:1px dashed var(--line)}
+  .checklist li:last-child{border-bottom:0}
+  .checklist .ico{width:16px;height:16px;border-radius:50%;flex:none;font-size:10px;text-align:center;line-height:16px;margin-top:2px}
+  .ok .ico{background:var(--ok-bg);color:var(--ok)}
+  .miss .ico{background:var(--warn-bg);color:var(--warn)}
+  .meter{height:8px;border-radius:99px;background:#eeeef5;overflow:hidden;margin:8px 0 6px}
+  .meter i{display:block;height:100%;width:80%;background:var(--accent)}
+  .meter-label{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+  .notice{margin-top:14px;background:var(--warn-bg);border:1px solid #fde68a;color:var(--warn);border-radius:10px;padding:11px 13px;font-size:12.5px}
+  .btn{border:0;border-radius:9px;padding:9px 16px;font-size:13px;font-family:inherit;cursor:pointer}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+  .btn-danger{background:var(--danger);color:#fff}
+  .btn-ok{background:var(--ok);color:#fff}
+  .actions{display:flex;gap:10px;margin-top:16px}
+  .script-table{width:100%;border-collapse:collapse;font-size:12px}
+  .script-table th{background:#f8f8fc;color:var(--muted);font-weight:600;text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);font-size:11.5px}
+  .script-table td{padding:10px;border-bottom:1px solid #f1f1f6;vertical-align:top}
+  .script-table td:first-child{color:var(--muted);white-space:nowrap}
+  .risk{border:1px solid #fecaca;background:var(--danger-bg);border-radius:10px;padding:11px 12px;margin-bottom:9px}
+  .risk .t{font-size:12px;font-weight:600;color:var(--danger);display:flex;justify-content:space-between}
+  .risk .q{font-size:12px;margin:5px 0;color:#374151}
+  .risk .b{font-size:11px;color:var(--muted)}
+  .chip{display:inline-block;font-size:11px;padding:2px 9px;border-radius:999px;font-weight:500}
+  .chip-high{background:#fee2e2;color:#b91c1c}
+  .chip-pass{background:var(--ok-bg);color:var(--ok)}
+  .chip-ret{background:var(--danger-bg);color:var(--danger)}
+  .chip-wait{background:#eef2ff;color:#4338ca}
+  .chip-shot{background:#f5f3ff;color:#6d28d9}
+  .chip-gen{background:#f3f4f6;color:#4b5563}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .kpi .n{font-size:24px;font-weight:700;color:var(--accent)}
+  .kpi .l{font-size:12px;color:var(--ink);margin-top:2px}
+  .kpi .s{font-size:10.5px;color:var(--muted)}
+  .tasks{width:100%;border-collapse:collapse;font-size:12.5px}
+  .tasks th{text-align:left;padding:10px;background:#f8f8fc;color:var(--muted);font-size:11.5px;font-weight:600;border-bottom:1px solid var(--line)}
+  .tasks td{padding:11px 10px;border-bottom:1px solid #f1f1f6}
+  .tasks tr:hover td{background:#fafaff}
+  .foot{max-width:1180px;margin:0 auto;padding:0 24px 30px;font-size:11px;color:#9ca3af}
+  .toast{position:fixed;right:24px;bottom:24px;background:#111827;color:#fff;font-size:12.5px;padding:11px 16px;border-radius:10px;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none}
+  .toast.show{opacity:1;transform:none}
+  @media (max-width:860px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.topbar-inner{gap:10px}.tabs{margin-left:0}}
+
+@media(max-width:860px){
+ .topbar-inner{height:auto;display:grid;grid-template-columns:auto 1fr;gap:8px 6px;padding:12px 14px 8px}
+ .tabs{grid-row:2;grid-column:1/-1;display:flex;justify-content:space-between;margin:0}
+ .tab{font-size:13px;white-space:nowrap;padding:8px 6px}
+ .logo{font-size:14px;white-space:nowrap}.demo-tag{font-size:11px;white-space:nowrap;padding:4px 6px;justify-self:end}
+ .wrap{padding:20px 14px}.page-head{flex-wrap:wrap;gap:10px}
+ .grid{grid-template-columns:minmax(0,1fr)}.card{min-width:0;overflow:auto;padding:16px 12px}
+ table{min-width:560px}#s3 table{min-width:790px}
+ .kpis,.two{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{padding:12px}
+ .btn{padding:9px 12px}.toast{max-width:90vw;white-space:normal}
+}
+@media(max-width:370px){.two{grid-template-columns:1fr}.tab{font-size:12px;padding:7px 4px}.demo-tag{font-size:10px}.topbar-inner{padding-inline:9px}}
+</style>
+</head>
+<body><div style="background:#103d34;color:#fff;padding:10px 5%;font:14px/1.6 system-ui,sans-serif;display:flex;gap:10px 28px;align-items:center;flex-wrap:wrap"><a style="color:white;text-decoration:underline" href="../index.html">← 返回作品集</a><a style="color:white" href="index.html">进入五步工作台 ↗</a><span>早期三屏原型 · 虚拟商品与看板数据，按钮仅演示交互。鞋底厚度为当时误列的待核验参数。</span></div>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="logo"><span>稿</span>电商内容工作台</div>
+    <div class="tabs">
+      <button class="tab active" data-screen="s1">① 输入资料</button>
+      <button class="tab" data-screen="s2">② 审核</button>
+      <button class="tab" data-screen="s3">③ 记录与看板</button>
+    </div>
+    <div class="demo-tag">交互原型 · 模拟数据</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- 屏幕 1：输入 -->
+  <section class="screen active" id="s1">
+    <div class="page-head">
+      <div>
+        <h1>商品资料 · DEMO-001</h1>
+        <p>先确认事实，再让模型动笔。未知字段保持为空，不填“未知”“暂无”。</p>
+      </div>
+      <button class="btn btn-ghost" onclick="toast('已保存草稿（原型示意）')">保存草稿</button>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h2><span class="dot"></span>资料卡</h2>
+        <div class="two">
+          <div class="field"><label>商品ID</label><div class="val">DEMO-001</div></div>
+          <div class="field"><label>价格（元）</label><div class="val">39.9</div></div>
+        </div>
+        <div class="field"><label>商品名称</label><div class="val">加厚保暖居家棉拖鞋（女款）</div></div>
+        <div class="field"><label>材质</label><div class="val">鞋面：短毛绒（供应商口述，待核验）；鞋底：EVA（供应商口述，待核验）</div></div>
+        <div class="two">
+          <div class="field"><label>尺码范围</label><div class="val">36–41 码（具体尺码表未提供）</div></div>
+          <div class="field missing"><label>重量</label><div class="val">（空）</div></div>
+        </div>
+        <div class="field"><label>已确认参数</label><div class="val">1. 鞋底厚度约 2.5cm（供应商标注）<br>2. 鞋面带后跟，非半拖<br>3. 颜色：米白 / 燕麦棕</div></div>
+        <div class="field"><label>不可宣称内容</label><div class="val">绝对防滑；永不摔倒；治疗脚痛；改善血液循环；抗菌率 99%；销量第一；全网最低价；孕妇/老人必备</div></div>
+        <div class="actions">
+          <button class="btn btn-primary" onclick="toast('资料完整性检查：缺少 2 项，将走「待补资料」分支')">检查资料完整性</button>
+          <button class="btn btn-ghost" onclick="switchScreen('s2')">查看已生成脚本</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2><span class="dot"></span>完整度检查</h2>
+        <div class="meter"><i></i></div>
+        <div class="meter-label"><span>8 / 10 个关键字段</span><span>80%</span></div>
+        <ul class="checklist">
+          <li class="ok"><span class="ico">✓</span>商品名称、价格已填</li>
+          <li class="ok"><span class="ico">✓</span>已确认参数可追溯</li>
+          <li class="ok"><span class="ico">✓</span>不可宣称清单已建立</li>
+          <li class="miss"><span class="ico">!</span>重量未提供</li>
+          <li class="miss"><span class="ico">!</span>具体尺码表未提供</li>
+          <li class="ok"><span class="ico">✓</span>材质已标注「待核验」</li>
+        </ul>
+        <div class="notice">缺少重量与尺码表。按流程，系统会停止生成脚本，返回待补清单——不让模型用常识补全。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 屏幕 2：审核 -->
+  <section class="screen" id="s2">
+    <div class="page-head">
+      <div>
+        <h1>投放前审核 · C-004</h1>
+        <p>审核结论由人确认；模型只做预审，不自动放行。</p>
+      </div>
+      <span class="chip chip-ret">不通过 · 4 条高风险</span>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h2><span class="dot"></span>待审脚本（DEMO-002 · 抖音）</h2>
+        <table class="script-table">
+          <thead><tr><th>时间</th><th>画面</th><th>口播</th><th>屏幕字幕</th></tr></thead>
+          <tbody>
+            <tr><td>0–3s</td><td>手持杯身，镜头推进</td><td>316 医用级内胆，保温效果特别好。</td><td>医用级内胆</td></tr>
+            <tr><td>3–8s</td><td>倒入热水，拧盖</td><td>一天都是热的，上班路上也不凉。</td><td>保温一整天</td></tr>
+            <tr><td>8–15s</td><td>杯口特写</td><td>容量 500ml，双层真空结构，杯盖带提绳。</td><td>500ml｜双层真空</td></tr>
+            <tr><td>15–20s</td><td>两色并排</td><td>有雾灰和墨绿两种颜色，可以点开商品页看看。</td><td>雾灰｜墨绿</td></tr>
+          </tbody>
+        </table>
+        <div class="actions">
+          <button class="btn btn-danger" onclick="toast('已退回修改，版本号 v1.1 → v1.2，原因已记录')">退回修改</button>
+          <button class="btn btn-ghost" onclick="toast('需要填写审核意见后才能通过（原型示意）')">通过</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2><span class="dot"></span>风险清单（模型预审）</h2>
+        <div class="risk">
+          <div class="t"><span>无依据承诺</span><span class="chip chip-high">高</span></div>
+          <div class="q">“316 医用级内胆”</div>
+          <div class="b">资料只写「316 不锈钢」，未提供“医用级”认证；属与资料不符。</div>
+        </div>
+        <div class="risk">
+          <div class="t"><span>功效承诺</span><span class="chip chip-high">高</span></div>
+          <div class="q">“保温效果特别好”“一天都是热的”</div>
+          <div class="b">资料未提供保温时长；属模糊表述被当成事实。</div>
+        </div>
+        <div class="risk">
+          <div class="t"><span>功效承诺</span><span class="chip chip-high">高</span></div>
+          <div class="q">“上班路上也不凉”</div>
+          <div class="b">把主观体验写成普遍保证。</div>
+        </div>
+        <div class="risk">
+          <div class="t"><span>字幕重复风险</span><span class="chip chip-high">高</span></div>
+          <div class="q">字幕“保温一整天”</div>
+          <div class="b">口播与字幕重复同一未证实承诺，需同步删除。</div>
+        </div>
+        <p style="font-size:11.5px;color:var(--muted);margin-top:10px">审核人：本人　时间：2026-11-24 10:20　版本：v1.1</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 屏幕 3：记录 -->
+  <section class="screen" id="s3">
+    <div class="page-head">
+      <div>
+        <h1>记录与看板</h1>
+        <p>每条内容有唯一编号和状态；指标只统计测试样本，不外推。</p>
+      </div>
+      <button class="btn btn-ghost" onclick="toast('已导出 xlsx（原型示意）')">导出表格</button>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="n">6</div><div class="l">内容任务</div><div class="s">条</div></div>
+      <div class="kpi"><div class="n">60.0%</div><div class="l">审核通过率</div><div class="s">3 / 5</div></div>
+      <div class="kpi"><div class="n">50.0%</div><div class="l">人工修改率</div><div class="s">3 / 6</div></div>
+      <div class="kpi"><div class="n">3.99%</div><div class="l">平均互动率</div><div class="s">测试值</div></div>
+    </div>
+    <div class="card">
+      <h2><span class="dot"></span>内容任务</h2>
+      <table class="tasks">
+        <thead><tr><th>内容ID</th><th>商品</th><th>平台</th><th>版本</th><th>状态</th><th>人工修改</th><th>审核意见</th></tr></thead>
+        <tbody>
+          <tr><td>C-001</td><td>DEMO-001</td><td>抖音</td><td>v1.2</td><td><span class="chip chip-pass">通过</span></td><td>否</td><td>事实可追溯</td></tr>
+          <tr><td>C-002</td><td>DEMO-001</td><td>小红书</td><td>v1.2</td><td><span class="chip chip-pass">通过</span></td><td>否</td><td>无新增事实</td></tr>
+          <tr><td>C-003</td><td>DEMO-001</td><td>视频号</td><td>v1.2</td><td><span class="chip chip-shot">待拍摄</span></td><td>是</td><td>节奏待剪辑确认</td></tr>
+          <tr><td>C-004</td><td>DEMO-002</td><td>抖音</td><td>v1.1</td><td><span class="chip chip-ret">退回修改</span></td><td>是</td><td>“保温一整天”无依据</td></tr>
+          <tr><td>C-005</td><td>DEMO-002</td><td>小红书</td><td>v1.1</td><td><span class="chip chip-ret">退回修改</span></td><td>是</td><td>模糊表述需拆分</td></tr>
+          <tr><td>C-006</td><td>DEMO-003</td><td>抖音</td><td>—</td><td><span class="chip chip-gen">待生成</span></td><td>否</td><td>资料缺失，待补</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:11px;color:var(--muted);margin-top:12px">口径：审核通过率 = 通过及以后状态数 ÷ 已提交审核数；人工修改率 = 人工修改为“是” ÷ 内容任务总数。</p>
+    </div>
+  </section>
+
+</div>
+<div class="foot">原型仅用于作品集演示，商品、账号、平台数据均为虚构或模拟；不代表任何真实企业流程。</div>
+<div class="toast" id="toast"></div>
+
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  const screens = document.querySelectorAll('.screen');
+  function switchScreen(id){
+    screens.forEach(s => s.classList.toggle('active', s.id === id));
+    tabs.forEach(t => t.classList.toggle('active', t.dataset.screen === id));
+    if (history.replaceState) history.replaceState(null, '', '#' + id);
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  tabs.forEach(t => t.addEventListener('click', () => switchScreen(t.dataset.screen)));
+  const initial = location.hash.replace('#','');
+  if (['s1','s2','s3'].includes(initial)) switchScreen(initial);
+  let timer;
+  function toast(msg){
+    const el = document.getElementById('toast');
+    el.textContent = msg; el.classList.add('show');
+    clearTimeout(timer); timer = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+</script>
+</body>
+</html>
