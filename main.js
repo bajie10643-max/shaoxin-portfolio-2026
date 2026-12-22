@@ -1,54 +1,43 @@
 const $=s=>document.querySelector(s);
 const cases=[
-['english','English Flow','2026.11—2026.12','让查词、收藏和复习留在一堂课里。','双','我把查词浮窗放在原题旁边，让学习者可以回到原句，选中生词后再从题库里找一句话练习。',['172 张|当次新增双语词卡','212 道|专项练习与复测题','3 种|浏览器窗口宽度'],[['设计查词入口','首页直接进入当前课。原项目的浮窗可拖动、缩放并记住位置。本页用三组例句展示查词、收藏与复习的路径。'],['我怎么验证','按 53 个知识点、每个知识点两轮、每轮两题核对练习用词。用 390、768 和 1180 像素宽的浏览器窗口检查查词、存词和重开页面。'],['题库的边界','复习题来自已配对的例句。这里用预设答案核对，不做开放式语义评分，也不读取个人学习记录。']]],
-['site','个人网站与求职简历网站','2026.10—2026.12','把个人记录整理成能直接试用的项目选集。','双','个人站按项目、文章和相册归档。求职站按访客的任务重新组织，保留看案例、试原型和下载材料三条路径。',[],[['个人站 · 2026.10—11','我负责内容整理、页面设计和验收，区分访客浏览与后台维护。私人相册和后台资料未接入当前站点。'],['求职站 · 2026.11—12','第一版首页挑选五个项目，为每个项目写一句摘要。这一版收录两份简历涉及的项目，补充岗位筛选和可直接操作的演示。'],['在本站试一遍','点击下方岗位筛选入口，查看产品经理和产品运营分别展示哪些项目。简历和作品集在页尾，可直接下载。']]],
-['forest','木本植物生物量计算器','2026.10—2026.11','导入三条样木记录，找出哪一条没有计算结果。','经理','林业调查表里混有不同树种，一处录入错误就会让一行数据没有估算结果。我把适用条件检查放在计算之前，保留行号和原因，方便回到原表复核。',['26 条|核对的课程原表方程','20 株|公开样本中的杉木','+43.32%|该批样本的合计偏差'],[['原工具','按省份、树种和尺寸匹配方程，Excel 批量导出保留原始行号、模型名称与未命中原因。下方演示限定福建、杉木与马尾松，计算地上干重。'],['样本复核','福建洋口 20 株杉木地上干重的实测合计为 1,971.23 kg，一元模型估算合计为 2,825.14 kg。该偏差只描述这批样木和这个模型。'],['方法来源','采用 V02 表 A.6 中对应地区、树种和胸径条件的系数。样木来自 Huang 等（2025）表 3。演示用于解释计算过程。']]],
-['studio','电商内容工作台','2026.10—2026.11','商品资料没写的参数，能不能直接放进口播？','双','经营鞋类账号时，我见过直接使用供应商宣传语后内容被下架的情况。我把这次经历写成需求文档，做了提炼卖点、分平台写稿、人工复核的个人原型。',['4 组|提示词','30 次|提示词测试','5 轮|另做的工作流运行'],[['个人职责','从自己的创业经历中整理需求，画出 10 个节点和 3 条异常分支，设计 10 条用例。用扣子跑通三平台脚本输出，单独制作审核原型。'],['为什么要限制可用卖点','供应商单方标注的鞋底厚度连续 5 次被当成已核实信息。我把脚本可用内容限定为鞋型、颜色和尺码，再测试时三份样稿均未引用厚度。'],['收纳盒怎么变成了拖鞋','输入收纳盒资料，快手分支却在讲棉拖鞋。修正引用的字段后，三个平台都写回了收纳盒。原工作流在资料不全时仍会出稿。下面的网页工作台用规则补了拦截，缺关键参数时会列出待补项。'],['测试边界','在飞书录入 3 份商品资料与 6 条模拟任务。页面使用教学资料卡、预设样稿和本地规则，不调用模型、不连接店铺，也不会实际发布。']]],
-['shoes','鞋类电商自主创业','2026.05—2026.10','4 人团队主要负责人 · 抖音累计播放 30 万+，快手 20 万+。','双','我是 4 人创业团队的主要负责人，制定账号运营计划、对接厂家、挑选鞋款，也负责写文案、出镜试穿、拍摄和剪辑。',['30 万+|抖音 2 个自营账号累计播放','20 万+|快手 2 个自营账号累计播放','500+ 人|去重后的私域客户及粉丝'],[['拍什么','对比同款短视频，把顾客反复问的尺码、材质问题带到选品和试穿环节，筛出适合实拍的款式。'],['怎么拍','我负责写脚本和文案，自己出镜试穿、拍摄并剪辑，结合两个平台的内容特点调整开场和节奏。'],['发布之后','每周整理私域咨询，更新客服话术和选品建议。两个平台各自营 2 个账号。另协助同行运营的 1 个账号未计入播放量。'],['后续项目','用供应商的宣传语时，视频曾被下架。后来我做了电商内容工作台，试着让每条口播都能对上商品资料。工作台里的商品与脚本均为模拟样例。']]],
+['english','English Flow','2026.11—2026.12','让查词、收藏和复习留在一堂课里。','运营','我把查词浮窗放在原题旁边，让学习者可以回到原句，选中生词后再从题库里找一句话练习。',['172 张|当次新增双语词卡','212 道|专项练习与复测题','3 种|浏览器窗口宽度'],[['设计查词入口','首页直接进入当前课。原项目的浮窗可拖动、缩放并记住位置。本页用三组例句展示查词、收藏与复习的路径。'],['我怎么验证','按 53 个知识点、每个知识点两轮、每轮两题核对练习用词。用 390、768 和 1180 像素宽的浏览器窗口检查查词、存词和重开页面。'],['题库的边界','复习题来自已配对的例句。这里用预设答案核对，不做开放式语义评分，也不读取个人学习记录。']]],
+['site','个人网站与求职简历网站','2026.10—2026.12','把个人记录整理成能直接试用的项目选集。','运营','个人站按项目、文章和相册归档。求职站按访客的任务重新组织，保留看案例、试原型和下载材料三条路径。',[],[['个人站 · 2026.10—11','我负责内容整理、页面设计和验收，区分访客浏览与后台维护。私人相册和后台资料未接入当前站点。'],['求职站 · 2026.11—12','第一版首页挑选五个项目，为每个项目写一句摘要。新版将鞋类运营案例放在最前，补充账号主页、操作截图和访客体验。'],['在本站试一遍','从下方两个页面分别打开项目手记和首版简历展示页。简历和作品集在页尾，可直接下载。']]],
+['forest','木本植物生物量计算器','2026.10—2026.11','导入三条样木记录，找出哪一条没有计算结果。','运营','林业调查表里混有不同树种，一处录入错误就会让一行数据没有估算结果。我把适用条件检查放在计算之前，保留行号和原因，方便回到原表复核。',['26 条|核对的课程原表方程','20 株|公开样本中的杉木','+43.32%|该批样本的合计偏差'],[['原工具','按省份、树种和尺寸匹配方程，Excel 批量导出保留原始行号、模型名称与未命中原因。下方演示限定福建、杉木与马尾松，计算地上干重。'],['样本复核','福建洋口 20 株杉木地上干重的实测合计为 1,971.23 kg，一元模型估算合计为 2,825.14 kg。该偏差只描述这批样木和这个模型。'],['方法来源','采用 V02 表 A.6 中对应地区、树种和胸径条件的系数。样木来自 Huang 等（2025）表 3。演示用于解释计算过程。']]],
+['studio','电商内容工作台','2026.10—2026.11','商品资料没写的参数，能不能直接放进口播？','运营','经营鞋类账号时，我见过直接使用供应商宣传语后内容被下架的情况。我把这次经历写成需求文档，做了提炼卖点、分平台写稿、人工复核的个人原型。',['4 组|提示词','30 次|提示词测试','5 轮|另做的工作流运行'],[['个人职责','从自己的创业经历中整理需求，画出 10 个节点和 3 条异常分支，设计 10 条用例。用扣子跑通三平台脚本输出，单独制作审核原型。'],['为什么要限制可用卖点','供应商单方标注的鞋底厚度连续 5 次被当成已核实信息。我把脚本可用内容限定为鞋型、颜色和尺码，再测试时三份样稿均未引用厚度。'],['收纳盒怎么变成了拖鞋','输入收纳盒资料，快手分支却在讲棉拖鞋。修正引用的字段后，三个平台都写回了收纳盒。原工作流在资料不全时仍会出稿。下面的网页工作台用规则补了拦截，缺关键参数时会列出待补项。'],['测试边界','在飞书录入 3 份商品资料与 6 条模拟任务。页面使用教学资料卡、预设样稿和本地规则，不调用模型、不连接店铺，也不会实际发布。']]],
+['shoes','鞋类电商自主创业','2026.05—2026.10','4 人团队主要负责人 · 抖音累计播放 30 万+，快手 20 万+。','运营','我是 4 人创业团队的主要负责人，制定账号运营计划、对接厂家、挑选鞋款，也负责写文案、出镜试穿、拍摄和剪辑。',['30 万+|抖音 2 个自营账号累计播放','20 万+|快手 2 个自营账号累计播放','500+ 人|去重后的私域客户及粉丝'],[['拍什么','对比同款短视频，把顾客反复问的尺码、材质问题带到选品和试穿环节，筛出适合实拍的款式。'],['怎么拍','我负责写脚本和文案，自己出镜试穿、拍摄并剪辑，结合两个平台的内容特点调整开场和节奏。'],['发布之后','每周整理私域咨询，更新客服话术和选品建议。两个平台各自营 2 个账号。另协助同行运营的 1 个账号未计入播放量。'],['后续项目','用供应商的宣传语时，视频曾被下架。后来我做了电商内容工作台，试着让每条口播都能对上商品资料。工作台里的商品与脚本均为模拟样例。']]],
 ['travel','小红书旅行短片','2023.06—2024.08','累计浏览 10 万+ · 独立完成剪辑、调色、字幕与配乐。','运营','担任项目负责人，旅行短片累计浏览 10 万+。',[],[['剪辑与发布','挑选关键画面，梳理叙事顺序，独立完成剪辑、调色、字幕制作和配乐，结合平台观看习惯调整开场。'],['统计范围','这里统计旅行作品的累计浏览，未计入鞋类账号或植物园宣传视频。']]],
-['club','花悟世界协会','2022.11—2024.06','组织 30 余人的协会团队，单场活动参与 100 余人。','双','担任协会社长，负责活动方案、预算、采购和现场协调。',['30 余人|团队规模','100 余人|单场活动参与','2 个|校园改造项目'],[['活动组织','安排园艺技能培训，按照进度分配任务，跟进物料制作和现场布置。'],['方案与施工','参与教学楼前花坛美化等两项改造，负责方案设计，和协会成员共同完成改造。']]],
+['club','花悟世界协会','2022.11—2024.06','组织 30 余人的协会团队，单场活动参与 100 余人。','运营','担任协会社长，负责活动方案、预算、采购和现场协调。',['30 余人|团队规模','100 余人|单场活动参与','2 个|校园改造项目'],[['活动组织','安排园艺技能培训，按照进度分配任务，跟进物料制作和现场布置。'],['方案与施工','参与教学楼前花坛美化等两项改造，负责方案设计，和协会成员共同完成改造。']]],
 ['garden','植物园宣传与记录','2023.04—2023.06','宣传视频累计浏览 1 万+ · 独立策划、剪辑并在线分发。','运营','在武汉长河科技发展有限公司担任植物园项目助理。',[],[['视频推广','独立策划和剪辑植物园宣传视频，通过线上渠道分发，累计浏览 1 万+。'],['园区记录','参与植物园分区规划，建立植物生长台账，对比养护前后的照片，整理调整建议。']]],
-['research','大熊猫分布区兽类研究','2025.10—2026.08','共同第一作者 · Ecological Indicators，参与空间分析、建模与制图。','双','土地利用和气候同时变化，哪些地区的兽类群落变化更大？我们用 MaxEnt 模拟了大熊猫分布区内 23 种中大型陆生兽类的潜在分布。',[],[['我参与的工作','整理多源空间数据，参与 MaxEnt 建模和栅格运算，把分析结果绘成地图，核对数据和论文稿件。'],['团队如何比较','分别改变土地利用、气候以及两者共同作用的条件，对比物种丰富度、增加和损失的物种数及群落相似性。'],['研究发现','在本研究的预测情景下，气候变化的影响整体强于土地利用变化，两个因素的交互作用多数表现为叠加。以下外业和测量经历为其他实践。'],['凤凰山、甘溪山调查','核对样地测量数据，进行栅格运算并制作统计图表。'],['测量竞赛','专科期间在校级“励精杯”测量技能大赛担任主测，负责四等水准测量和数据检核，获得二等奖。']]]
+['research','大熊猫分布区兽类研究','2025.10—2026.08','共同第一作者 · Ecological Indicators，参与空间分析、建模与制图。','运营','土地利用和气候同时变化，哪些地区的兽类群落变化更大？我们用 MaxEnt 模拟了大熊猫分布区内 23 种中大型陆生兽类的潜在分布。',[],[['我参与的工作','整理多源空间数据，参与 MaxEnt 建模和栅格运算，把分析结果绘成地图，核对数据和论文稿件。'],['团队如何比较','分别改变土地利用、气候以及两者共同作用的条件，对比物种丰富度、增加和损失的物种数及群落相似性。'],['研究发现','在本研究的预测情景下，气候变化的影响整体强于土地利用变化，两个因素的交互作用多数表现为叠加。以下外业和测量经历为其他实践。'],['凤凰山、甘溪山调查','核对样地测量数据，进行栅格运算并制作统计图表。'],['测量竞赛','专科期间在校级“励精杯”测量技能大赛担任主测，负责四等水准测量和数据检核，获得二等奖。']]]
 ];
 const demos=['studio','forest','english'];
-const order={
- '全部':['shoes','studio','english','forest','research','site','travel','club','garden'],
- '产品经理':['studio','english','forest','research','site','shoes','club'],
- '产品运营':['shoes','studio','travel','club','garden','english','site','research']
-};
-let activeRole='全部';
-try{const saved=sessionStorage.getItem('sx-selected-role');if(Object.prototype.hasOwnProperty.call(order,saved))activeRole=saved}catch{}
-function filter(role){
- activeRole=role;try{sessionStorage.setItem('sx-selected-role',role)}catch{}
- document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role));
- const lead={'全部':'从鞋类创业到产品原型，再到林学研究','产品经理':'先试脚本审核，再看查词复习与异常数据处理','产品运营':'先看四个自营账号，再看脚本审核和短片制作'};
- $('#roleNote').textContent=lead[role]+'　/　'+order[role].length+' 项';
- $('#list').innerHTML=order[role].map(key=>cases.find(c=>c[0]===key)).map(([id,n,d,s])=>'<a class="row" href="#'+id+'"><span class="date">'+d+'</span><h3>'+n+'</h3><p>'+s+'</p><span>'+(demos.includes(id)?'试用':'查看')+' ↗</span></a>').join('')
-}
-$('#filters').onclick=e=>{let role=e.target.dataset.role;if(!role)return;filter(role);history.replaceState(null,'','#'+({'全部':'work','产品经理':'pm','产品运营':'ops'})[role])};
-filter(activeRole);
+const order=['shoes','studio','english','forest','travel','club','research','garden','site'];
+ $('#list').innerHTML=order.map(key=>cases.find(c=>c[0]===key)).map(([id,n,d,s])=>'<a class="row" href="#'+id+'"><span class="date">'+d+'</span><h3>'+n+'</h3><p>'+s+'</p><span>'+(demos.includes(id)?'试用':'查看')+' ↗</span></a>').join('')
+
 const photos={
- english:[['lookup.jpg','课内查词 · 在原题旁查看 office 的释义'],['saved.jpg','收藏 · 在个人词库选中 office'],['review.jpg','复习 · 从题库调出对应的翻译题']],
- studio:[['studio.jpg','扣子工作流 · 先提炼卖点，再分给三个平台写稿'],['check.jpg','审核原型 · 看保温杯的两项风险']],
- forest:[['before.jpg','原工具导入结果 · 第 4 行树种未知，保留空值'],['preview.jpg','更正预览 · 只改原表第 4 行'],['after.jpg','重新计算 · 马尾松已匹配，前两行没有改变']],
- shoes:[['shoes.png','运营作品集第 6 页 · 自营账号与本人分工']],
+ english:[['lesson.jpg','选择课程，进入练习。'],['office.jpg','在例句旁查 office 的含义，点 Save word 收藏。'],['words.jpg','在个人词库选中 office，进入单句翻译。'],['quiz.jpg','练习题：我的办公室在二楼。'],['grade.jpg','提交后对照参考答案和判题结果。']],
+ studio:[['storyboard.jpg','选择平台，对照已确认的鞋型、颜色与尺码。'],['audit.jpg','插入风险示例，系统标出口播与字幕里的问题。'],['passed.jpg','退回修订后通过审核，保留两次记录。'],['studio.jpg','原型记录 · 在扣子中分平台写稿。']],
+ forest:[['tree-entry.jpg','选择福建、杉木，载入胸径 12.4 厘米的样木。'],['tree-total.jpg','查看结果：地上 26.5165 kg，整株 32.4760 kg。'],['tree-warn.jpg','将胸径改为 0，页面提示重新输入正数。'],['tree-import.jpg','在批量计算页导入示例表，按行选择省级模型。'],['tree-rows.jpg','对照 4 行计算结果，保留源表行号和样地编号。']],
  garden:[['garden.svg','园区记录和宣传视频的工作内容']],
  travel:[['travel.svg','小红书旅行短片的剪辑与发布']],
  research:[['research.svg','林学科研、外业调查和专科测量竞赛']],
  club:[['club.svg','协会培训、校园活动和改造项目']]
 };
-const refs={english:[2,2],forest:[4,0],studio:[5,4],site:[3,3],shoes:[0,6],travel:[0,6],garden:[0,6]};
+const refs={english:5,forest:7,studio:4,shoes:2};
 function gallery(id){
  if(id==='research')return '<section class="paper"><small>共同第一作者　/　2026.08.04 在线发表</small><h2>土地利用与气候变化如何共同影响大熊猫及其同域兽类群落</h2><p><i>Ecological Indicators</i>　190 (2026) 115287</p><p>Xin Shao · 署名第 3 位，前 4 位作者贡献相同。个人贡献包括数据分析、方法、软件、可视化与初稿撰写。</p><a class="btn" target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1016/j.ecolind.2026.115287">查看期刊原文 ↗</a> <a class="link" target="_blank" rel="noopener noreferrer" href="https://www.sciencedirect.com/science/article/pii/S1470160X26006886/pdf#page=1">查看首页署名 ↗</a><p>DOI　10.1016/j.ecolind.2026.115287</p></section>';
 
- const src=refs[id]||[0,0],links=src.map((p,k)=>p?'<a class="link" target="_blank" rel="noopener" href="'+(k?'ops':'pm')+'-portfolio.pdf#page='+p+'">'+(k?'产品运营':'产品经理')+'作品集 · 第 '+p+' 页 ↗</a>':'').join('');
+ const links=refs[id]?'<a class="link" href="ops-portfolio.pdf#page='+refs[id]+'">产品运营作品集 · 第 '+refs[id]+' 页 ↗</a>':'';
  let galleryBody='';
- if(id==='shoes')galleryBody='<p class="basis">统计范围　/　本人汇总的四个自营账号，抖音、快手各两个。另协助同行的一个账号未计入。私域人数按客户及粉丝去重，不能据此推算成交数。</p><section class="flow"><div><small>01　选品</small><h3>向厂家核对资料</h3><p>挑选适合试穿展示的鞋款，整理尺码和材质信息。</p></div><div><small>02　拍摄</small><h3>自己出镜试穿</h3><p>从顾客常问的问题里选题，按平台调整文案、开场和剪辑节奏。</p></div><div><small>03　私域维护</small><h3>每周整理咨询</h3><p>把反复出现的尺码和材质问题整理成客服话术，反馈给下一轮选品。</p></div></section>';
+ if(id==='shoes')galleryBody=`<h2>两个抖音账号的作品页</h2>
+<p>这是我曾运营的两个自营账号。主页获赞、粉丝数为截图时平台显示的累计值，不能据此推算运营期新增人数。下图可点开查看。</p>
+<div class="accounts"><article><h3>零感 Club</h3><p>把鞋子上脚、平价鞋开箱分成两个合集。置顶作品从鞋盒和整双鞋两个角度展示同一类配色。</p><img src="zero-stat.jpg" alt="零感 Club 主页显示 5927 获赞，2119 粉丝"><a class="zoom" href="zero.jpg"><img src="zero.jpg" alt="零感 Club 的置顶作品和鞋型展示"></a></article>
+<article><h3>王权制造</h3><p>用实拍图呈现鞋标、鞋面和鞋型。拍多种配色时把同款放在一起，便于横向比较。</p><img src="crown-stat.jpg" alt="王权制造主页显示 10.6 万获赞，1.5 万粉丝"><a class="zoom" href="crown.jpg"><img src="crown.jpg" alt="王权制造六条作品画面，含多色对比和细节图"></a></article></div>`+'<p class="basis">统计范围　/　本人汇总的四个自营账号，抖音、快手各两个。另协助同行的一个账号未计入。私域人数按客户及粉丝去重，不能据此推算成交数。</p><section class="flow"><div><small>01　选品</small><h3>向厂家核对资料</h3><p>挑选适合试穿展示的鞋款，整理尺码和材质信息。</p></div><div><small>02　拍摄</small><h3>自己出镜试穿</h3><p>从顾客常问的问题里选题，按平台调整文案、开场和剪辑节奏。</p></div><div><small>03　私域维护</small><h3>每周整理咨询</h3><p>把反复出现的尺码和材质问题整理成客服话术，反馈给下一轮选品。</p></div></section>';
  else if(id==='site')galleryBody='<div class="pair">'+[['resume','求职简历网站','切换三幅山林插画，浏览首版精选的五个项目。'],['personal','个人网站','打开深色主页，浏览项目和展开手记。']].map(([key,name,desc])=>'<a href="'+key+'.html"><img src="'+key+'.png" alt="'+name+'首页截图"><h3>打开'+name+' ↗</h3><p>'+desc+'</p></a>').join('')+'</div><p class="fine">两页均为公开展示版，照片换为原创插画。项目与下载入口共用本站内容，私人相册和管理后台未开放。</p>';
  else {
  const pics=photos[id],isDemo=demos.includes(id);
- galleryBody='<div class="heading"><h2>'+(isDemo?'项目截图':'经历图解')+'</h2><span>'+(isDemo?'原项目界面 · 点击图片放大':'按简历与本人记录整理 · 非平台后台截图')+'</span></div>'+
- (id==='forest'?'<p>截图是原工具的整株生物量表。下方试算另用福建样木演示地上干重，两组数据分开呈现。</p>':'')+
+ galleryBody='<div class="heading"><h2>'+(isDemo?'项目截图':'经历图解')+'</h2><span>'+(isDemo?'项目界面 · 点击图片放大':'按简历与本人记录整理 · 非平台后台截图')+'</span></div>'+
+ (id==='forest'?'<p>前 3 图为单株试算，后 2 图为示例表批量导入。下面的三行练习仅计算地上干重。</p>':'')+
  '<div class="shots '+id+'">'+pics.map(([url,desc],idx)=>'<figure><a href="'+url+'" target="_blank" rel="noopener" class="zoom"><img src="'+url+'" alt="'+desc+'"></a><figcaption>0'+(idx+1)+'　'+desc+'</figcaption></figure>').join('')+'</div>'
  }
  return '<section class="exhibit">'+galleryBody+'<div class="sources">'+links+'</div></section>'
@@ -71,11 +60,11 @@ function route(){
 
  let id=location.hash.slice(1)||'home',dt=$('#detail'),c=cases.find(a=>a[0]===id);
  dt.hidden=!c;$('#home').hidden=!!c;
- if(!c){dt.innerHTML='';document.title='邵欣 · 产品与运营作品集';if(id==='pm'||id==='ops'){filter(id==='pm'?'产品经理':'产品运营');id='work'}if(!['try','work','files','about','evidence'].includes(id))scrollTo(0,0);else document.getElementById(id).scrollIntoView();return}
+ if(!c){dt.innerHTML='';document.title='邵欣 · 产品运营作品集';if(id==='ops')id='work';if(!['try','work','files','about','evidence'].includes(id))scrollTo(0,0);else document.getElementById(id).scrollIntoView();return}
  let [,n,date,,role,lead,stats,parts]=c;
  document.title=n+' · 邵欣';
- let extras={site:'<a class="btn" href="#pm">产品经理项目</a>　<a class="btn" href="#ops">产品运营项目</a>',shoes:'<a class="btn" href="#studio">试用脚本审核</a>',forest:'<a class="link" target="_blank" rel="noopener" href="https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2025.1599094/full#T3">查看原始论文表 3</a>　<a class="link" href="https://www.mee.gov.cn/xxgk2018/xxgk06/202610/W020261010335705613030.pdf#page=25" rel="noopener" target="_blank">方程来源</a>'};
- dt.innerHTML='<div class="trail"><a href="#'+({'产品经理':'pm','产品运营':'ops','全部':'work'})[activeRole]+'">返回项目选集</a><a href="#files">下载材料</a></div><div class="tag">'+date+'</div><h1 class="title">'+n+'</h1><p class="lede">'+lead+'</p>'+(stats.length?'<div class="stats">'+stats.map(a=>'<div><strong>'+a.split('|')[0]+'</strong><small>'+a.split('|')[1]+'</small></div>').join('')+'</div>':'')+(demos.includes(id)?'<div class="actions quick"><a class="btn" href="'+id+'/index.html">打开'+({english:'English Flow',forest:'生物量计算器',studio:'电商内容工作台'})[id]+' ↗</a><a href="#demo" class="routejump">在本页快速体验 ↓</a></div><p class="fine">'+({english:'访客版使用独立学习档案，提供语法练习、课内查词和复习，未公开私人教材。',forest:'可做单株试算和 Excel 批量计算。请使用示例数据，记录仅在当前浏览器中保存。',studio:'先选收纳盒试缺项拦截，或选择棉拖鞋插入风险稿。仅在浏览器内运行。<a class="link" href="studio/prototype.html">看早期三屏原型 ↗</a>'})[id]+'</p>':'')+gallery(id)+'<div id="demo"></div><section class="story"><h2>'+(id==='shoes'?'从运营到工具':id==='research'?'研究与其他实践':'项目记录')+'</h2>'+(id==='shoes'?parts.slice(-1):parts).map(([k,v])=>'<article><h3>'+k+'</h3><p>'+v+'</p></article>').join('')+'</section>'+(extras[id]||'')+'<div class="trail bottom"><a href="#'+({'产品经理':'pm','产品运营':'ops','全部':'work'})[activeRole]+'">返回项目选集</a><a href="#try">更多在线体验</a></div>';
+ let extras={site:'<a class="btn" href="#ops">产品运营项目</a>',shoes:'<a class="btn" href="#studio">试用脚本审核</a>',forest:'<a class="link" target="_blank" rel="noopener" href="https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2025.1599094/full#T3">查看原始论文表 3</a>　<a class="link" href="https://www.mee.gov.cn/xxgk2018/xxgk06/202610/W020261010335705613030.pdf#page=25" rel="noopener" target="_blank">方程来源</a>'};
+ dt.innerHTML='<div class="trail"><a href="#work">返回项目选集</a><a href="#files">下载材料</a></div><div class="tag">'+date+'</div><h1 class="title">'+n+'</h1><p class="lede">'+lead+'</p>'+(stats.length?'<div class="stats">'+stats.map(a=>'<div><strong>'+a.split('|')[0]+'</strong><small>'+a.split('|')[1]+'</small></div>').join('')+'</div>':'')+(demos.includes(id)?'<div class="actions quick"><a class="btn" href="'+id+'/index.html">打开'+({english:'English Flow',forest:'生物量计算器',studio:'电商内容工作台'})[id]+' ↗</a><a href="#demo" class="routejump">在本页快速体验 ↓</a></div><p class="fine">'+({english:'访客版使用独立学习档案，提供语法练习、课内查词和复习，未公开私人教材。',forest:'可做单株试算和 Excel 批量计算。请使用示例数据，记录仅在当前浏览器中保存。',studio:'先选收纳盒试缺项拦截，或选择棉拖鞋插入风险稿。仅在浏览器内运行。<a class="link" href="studio/prototype.html">看早期三屏原型 ↗</a>'})[id]+'</p>':'')+gallery(id)+'<div id="demo"></div><section class="story"><h2>'+(id==='shoes'?'从运营到工具':id==='research'?'研究与其他实践':'项目记录')+'</h2>'+(id==='shoes'?parts.slice(-1):parts).map(([k,v])=>'<article><h3>'+k+'</h3><p>'+v+'</p></article>').join('')+'</section>'+(extras[id]||'')+'<div class="trail bottom"><a href="#work">返回项目选集</a><a href="#try">更多在线体验</a></div>';
  if(demos.includes(id)){ $('#demo').className='demo';({english,studio,forest})[id]() }
  dt.focus({preventScroll:true});scrollTo(0,0)
 }
