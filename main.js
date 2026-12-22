@@ -8,7 +8,7 @@ const cases=[
 ['travel','小红书旅行短片','2023.06—2024.08','累计浏览 10 万+ · 独立完成剪辑、调色、字幕与配乐。','运营','担任项目负责人，旅行短片累计浏览 10 万+。',[],[['剪辑与发布','挑选关键画面，梳理叙事顺序，独立完成剪辑、调色、字幕制作和配乐，结合平台观看习惯调整开场。'],['统计范围','这里统计旅行作品的累计浏览，未计入鞋类账号或植物园宣传视频。']]],
 ['club','花悟世界协会','2022.11—2024.06','组织 30 余人的协会团队，单场活动参与 100 余人。','运营','担任协会社长，负责活动方案、预算、采购和现场协调。',['30 余人|团队规模','100 余人|单场活动参与','2 个|校园改造项目'],[['活动组织','安排园艺技能培训，按照进度分配任务，跟进物料制作和现场布置。'],['方案与施工','参与教学楼前花坛美化等两项改造，负责方案设计，和协会成员共同完成改造。']]],
 ['garden','植物园宣传与记录','2023.04—2023.06','宣传视频累计浏览 1 万+ · 独立策划、剪辑并在线分发。','运营','在武汉长河科技发展有限公司担任植物园项目助理。',[],[['视频推广','独立策划和剪辑植物园宣传视频，通过线上渠道分发，累计浏览 1 万+。'],['园区记录','参与植物园分区规划，建立植物生长台账，对比养护前后的照片，整理调整建议。']]],
-['research','大熊猫分布区兽类研究','2025.10—2026.08','共同第一作者 · Ecological Indicators，参与空间分析、建模与制图。','运营','土地利用和气候同时变化，哪些地区的兽类群落变化更大？我们用 MaxEnt 模拟了大熊猫分布区内 23 种中大型陆生兽类的潜在分布。',[],[['我参与的工作','整理多源空间数据，参与 MaxEnt 建模和栅格运算，把分析结果绘成地图，核对数据和论文稿件。'],['团队如何比较','分别改变土地利用、气候以及两者共同作用的条件，对比物种丰富度、增加和损失的物种数及群落相似性。'],['研究发现','在本研究的预测情景下，气候变化的影响整体强于土地利用变化，两个因素的交互作用多数表现为叠加。以下外业和测量经历为其他实践。'],['凤凰山、甘溪山调查','核对样地测量数据，进行栅格运算并制作统计图表。'],['测量竞赛','专科期间在校级“励精杯”测量技能大赛担任主测，负责四等水准测量和数据检核，获得二等奖。']]]
+['research','大熊猫分布区兽类研究','2025.10—2026.08','共同第一作者。我们比较了气候和土地用途的变化对 23 种兽类分布的影响。','运营','在大熊猫分布区，气候和土地用途发生变化时，哪些地方仍适合动物生活？我们用模型比较了三种可能的情况。',[],[]]
 ];
 const demos=['studio','forest','english'];
 const order=['research','shoes','studio','forest','site','english','club','garden','travel'];
@@ -26,7 +26,18 @@ const photos={
 };
 const refs={english:8,forest:6,studio:5,shoes:3};
 function gallery(id){
- if(id==='research')return '<section class="paper"><small>共同第一作者　/　2026.08.04 在线发表</small><h2>土地利用与气候变化如何共同影响大熊猫及其同域兽类群落</h2><p><i>Ecological Indicators</i>　190 (2026) 115287</p><p>Xin Shao · 署名第 3 位，前 4 位作者贡献相同。个人贡献包括数据分析、方法、软件、可视化与初稿撰写。</p><a class="btn" target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1016/j.ecolind.2026.115287">查看期刊原文 ↗</a> <a class="link" target="_blank" rel="noopener noreferrer" href="https://www.sciencedirect.com/science/article/pii/S1470160X26006886/pdf#page=1">查看首页署名 ↗</a><p>DOI　10.1016/j.ecolind.2026.115287</p><a class="link" href="ops-portfolio.pdf#page=2">产品运营作品集 · 第 2 页 ↗</a></section>';
+ if(id==='research')return `<section class="studytext"><aside><strong>23</strong><p>种中大型陆生兽类</p></aside><div>
+<article><h2>哪种变化的影响更大？</h2><p>在我们的预测中，气候变化对动物分布的影响更大。这个结论只针对研究中的 23 种兽类和设定的情景。</p></article>
+<article><h2>我们怎么比较？</h2><p>先只改变气候条件，再只改变土地用途，最后让两者一起变化。每次都看同一地区可能出现哪些动物，哪些种类会增加或减少。</p></article>
+<article><h2>我在团队里做了什么？</h2><p>我参与整理数据和建模，把预测结果画成分布图，核对图表里的数字，并参与论文初稿写作和校对。</p></article>
+</div></section>
+<section class="paper"><p><strong>共同第一作者 · 邵欣（Xin Shao）</strong></p>
+<p class="meta">论文署名第 3 位，前 4 位作者贡献相同。2026 年 8 月发表于 Ecological Indicators。</p>
+<details><summary>研究方法与期刊信息</summary><p>团队用 MaxEnt 模型预测每种动物可能出现的地区，再把不同物种的分布图叠在一起，比较每个地区有哪些动物、共有多少种。</p>
+<p>Ecological Indicators，190 卷，文章编号 115287。<br>DOI　10.1016/j.ecolind.2026.115287</p></details>
+<div class="paper-links"><a class="btn" target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1016/j.ecolind.2026.115287">查看期刊原文 ↗</a>
+<a class="link" target="_blank" rel="noopener noreferrer" href="https://www.sciencedirect.com/science/article/pii/S1470160X26006886/pdf#page=1">查看首页署名 ↗</a>
+<a class="link" href="ops-portfolio.pdf#page=2">作品集第 2 页 ↗</a></div></section>`;
 
  const links=refs[id]?'<a class="link" href="ops-portfolio.pdf#page='+refs[id]+'">产品运营作品集 · 第 '+refs[id]+' 页 ↗</a>':'';
  let galleryBody='';
@@ -65,7 +76,7 @@ function route(){
  let [,n,date,,role,lead,stats,parts]=c;
  document.title=n+' · 邵欣';
  let extras={site:'<a class="btn" href="#ops">产品运营项目</a>',shoes:'<a class="btn" href="#studio">试用脚本审核</a>',forest:'<a class="link" target="_blank" rel="noopener" href="https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2025.1599094/full#T3">查看原始论文表 3</a>　<a class="link" href="https://www.mee.gov.cn/xxgk2018/xxgk06/202610/W020261010335705613030.pdf#page=25" rel="noopener" target="_blank">方程来源</a>'};
- dt.innerHTML='<div class="trail"><a href="#work">返回项目选集</a><a href="#files">下载材料</a></div><div class="tag">'+date+'</div><h1 class="title">'+n+'</h1><p class="lede">'+lead+'</p>'+(stats.length?'<div class="stats">'+stats.map(a=>'<div><strong>'+a.split('|')[0]+'</strong><small>'+a.split('|')[1]+'</small></div>').join('')+'</div>':'')+(demos.includes(id)?'<div class="actions quick"><a class="btn" href="'+id+'/index.html">打开'+({english:'English Flow',forest:'生物量计算器',studio:'电商内容工作台'})[id]+' ↗</a><a href="#demo" class="routejump">在本页快速体验 ↓</a></div><p class="fine">'+({english:'访客版使用独立学习档案，提供语法练习、课内查词和复习，未公开私人教材。',forest:'可做单株试算和 Excel 批量计算。请使用示例数据，记录仅在当前浏览器中保存。',studio:'先选收纳盒试缺项拦截，或选择棉拖鞋插入风险稿。仅在浏览器内运行。<a class="link" href="studio/prototype.html">看早期三屏原型 ↗</a>'})[id]+'</p>':'')+gallery(id)+'<div id="demo"></div><section class="story"><h2>'+(id==='shoes'?'从运营到工具':id==='research'?'研究与其他实践':'项目记录')+'</h2>'+(id==='shoes'?parts.slice(-1):parts).map(([k,v])=>'<article><h3>'+k+'</h3><p>'+v+'</p></article>').join('')+'</section>'+(extras[id]||'')+'<div class="trail bottom"><a href="#work">返回项目选集</a><a href="#try">更多在线体验</a></div>';
+ dt.innerHTML='<div class="trail"><a href="#work">返回项目选集</a><a href="#files">下载材料</a></div><div class="tag">'+date+'</div><h1 class="title">'+n+'</h1><p class="lede">'+lead+'</p>'+(stats.length?'<div class="stats">'+stats.map(a=>'<div><strong>'+a.split('|')[0]+'</strong><small>'+a.split('|')[1]+'</small></div>').join('')+'</div>':'')+(demos.includes(id)?'<div class="actions quick"><a class="btn" href="'+id+'/index.html">打开'+({english:'English Flow',forest:'生物量计算器',studio:'电商内容工作台'})[id]+' ↗</a><a href="#demo" class="routejump">在本页快速体验 ↓</a></div><p class="fine">'+({english:'访客版使用独立学习档案，提供语法练习、课内查词和复习，未公开私人教材。',forest:'可做单株试算和 Excel 批量计算。请使用示例数据，记录仅在当前浏览器中保存。',studio:'先选收纳盒试缺项拦截，或选择棉拖鞋插入风险稿。仅在浏览器内运行。<a class="link" href="studio/prototype.html">看早期三屏原型 ↗</a>'})[id]+'</p>':'')+gallery(id)+'<div id="demo"></div>'+(id==='research'?'':'<section class="story"><h2>'+(id==='shoes'?'从运营到工具':'项目记录')+'</h2>'+(id==='shoes'?parts.slice(-1):parts).map(([k,v])=>'<article><h3>'+k+'</h3><p>'+v+'</p></article>').join('')+'</section>')+(extras[id]||'')+'<div class="trail bottom"><a href="#work">返回项目选集</a><a href="#try">更多在线体验</a></div>';
  if(demos.includes(id)){ $('#demo').className='demo';({english,studio,forest})[id]() }
  dt.focus({preventScroll:true});scrollTo(0,0)
 }
