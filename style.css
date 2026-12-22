@@ -14,7 +14,7 @@ dialog .pan{max-height:72dvh;max-width:90vw;overflow:auto;overscroll-behavior:co
 
 .hero h2 a:hover{text-decoration:underline;text-underline-offset:7px}
 #roleNote{padding:.8rem 0 1.4rem;font-size:.95rem}
-#list .row:first-child{background:#e8eee3;box-shadow:inset 3px 0 var(--red);padding-inline:1rem}
+
 .paper,.flow{border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);margin:1.8rem 0;padding:2rem 0}
 .paper small,.flow small{color:var(--red);font-weight:600}.paper h2{font-size:clamp(1.45rem,3vw,2rem);max-width:22em;margin:1rem 0}.paper a{display:inline-block;margin:1rem 1rem 0 0}.paper p{overflow-wrap:anywhere}
 .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}.flow h3{margin-top:.8rem}.basis{max-width:52em}
@@ -146,3 +146,17 @@ nav{gap:12px;flex-wrap:wrap}.bar{gap:12px;flex-wrap:wrap}
 }
 
 @media(max-width:365px){#detail .title{font-size:clamp(21px,7.35vw,26px);line-height:1.42}#detail .stats small{font-size:15px}}
+
+#work #list .row[href="#shoes"]{background:#e6eee8;padding-inline:clamp(10px,1.5vw,22px);border-left:4px solid #21614e}
+#work #list .row[href="#shoes"] h3{color:#0e503e}
+#work #list .row[href="#shoes"]:hover{background:#d5e8dd}
+#detail .shots.studio{display:block;max-width:970px}
+#detail .shots.studio figure{width:100%;margin:0 0 2.1rem}
+#detail .shots.studio figure a.zoom{display:block;height:auto;max-height:none}
+#detail .shots.studio figure img{width:100%;max-height:none;height:auto}
+#detail .shots.studio figure figcaption{font-size:17px;line-height:1.65}
+@media(max-width:620px){
+#detail .shots.studio figure:nth-child(2) a,#detail .shots.studio figure:nth-child(3) a{overflow:hidden}
+#detail .shots.studio figure:nth-child(2) a img{width:177%;max-width:none}
+#detail .shots.studio figure:nth-child(3) a img{width:100%}
+}
