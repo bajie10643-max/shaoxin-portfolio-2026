@@ -11,9 +11,10 @@ const cases=[
 ['research','大熊猫分布区兽类研究','2025.10—2026.08','共同第一作者 · Ecological Indicators，参与空间分析、建模与制图。','运营','土地利用和气候同时变化，哪些地区的兽类群落变化更大？我们用 MaxEnt 模拟了大熊猫分布区内 23 种中大型陆生兽类的潜在分布。',[],[['我参与的工作','整理多源空间数据，参与 MaxEnt 建模和栅格运算，把分析结果绘成地图，核对数据和论文稿件。'],['团队如何比较','分别改变土地利用、气候以及两者共同作用的条件，对比物种丰富度、增加和损失的物种数及群落相似性。'],['研究发现','在本研究的预测情景下，气候变化的影响整体强于土地利用变化，两个因素的交互作用多数表现为叠加。以下外业和测量经历为其他实践。'],['凤凰山、甘溪山调查','核对样地测量数据，进行栅格运算并制作统计图表。'],['测量竞赛','专科期间在校级“励精杯”测量技能大赛担任主测，负责四等水准测量和数据检核，获得二等奖。']]]
 ];
 const demos=['studio','forest','english'];
-const order=['shoes','studio','english','forest','travel','club','research','garden','site'];
- $('#list').innerHTML=order.map(key=>cases.find(c=>c[0]===key)).map(([id,n,d,s])=>'<a class="row" href="#'+id+'"><span class="date">'+d+'</span><h3>'+n+'</h3><p>'+s+'</p><span>'+(demos.includes(id)?'试用':'查看')+' ↗</span></a>').join('')
-
+const order=['research','shoes','studio','forest','site','english','club','garden','travel'];
+const months={research:'2025.10',shoes:'2026.05',studio:'2026.10',forest:'同期',site:'同期',english:'2026.11'};
+$('#list').innerHTML=order.map(key=>cases.find(c=>c[0]===key)).map(([id,n,d,s])=>
+ (id==='club'?'<h3 style="margin:2.5rem 0 1rem">其他实践</h3>':'')+'<a class="row" href="#'+id+'"><span class="date">'+(months[id]||d)+'</span><h3>'+n+'</h3><p>'+s+'</p><span>'+(demos.includes(id)?'试用':'查看')+' ↗</span></a>').join('');
 const photos={
  english:[['lesson.jpg','选择课程，进入练习。'],['office.jpg','在例句旁查 office 的含义，点 Save word 收藏。'],['words.jpg','在个人词库选中 office，进入单句翻译。'],['quiz.jpg','练习题：我的办公室在二楼。'],['grade.jpg','提交后对照参考答案和判题结果。']],
  studio:[['storyboard.jpg','选择平台，对照已确认的鞋型、颜色与尺码。'],['audit.jpg','插入风险示例，系统标出口播与字幕里的问题。'],['passed.jpg','退回修订后通过审核，保留两次记录。'],['studio.jpg','原型记录 · 在扣子中分平台写稿。']],
@@ -23,9 +24,9 @@ const photos={
  research:[['research.svg','林学科研、外业调查和专科测量竞赛']],
  club:[['club.svg','协会培训、校园活动和改造项目']]
 };
-const refs={english:5,forest:7,studio:4,shoes:2};
+const refs={english:8,forest:6,studio:5,shoes:3};
 function gallery(id){
- if(id==='research')return '<section class="paper"><small>共同第一作者　/　2026.08.04 在线发表</small><h2>土地利用与气候变化如何共同影响大熊猫及其同域兽类群落</h2><p><i>Ecological Indicators</i>　190 (2026) 115287</p><p>Xin Shao · 署名第 3 位，前 4 位作者贡献相同。个人贡献包括数据分析、方法、软件、可视化与初稿撰写。</p><a class="btn" target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1016/j.ecolind.2026.115287">查看期刊原文 ↗</a> <a class="link" target="_blank" rel="noopener noreferrer" href="https://www.sciencedirect.com/science/article/pii/S1470160X26006886/pdf#page=1">查看首页署名 ↗</a><p>DOI　10.1016/j.ecolind.2026.115287</p></section>';
+ if(id==='research')return '<section class="paper"><small>共同第一作者　/　2026.08.04 在线发表</small><h2>土地利用与气候变化如何共同影响大熊猫及其同域兽类群落</h2><p><i>Ecological Indicators</i>　190 (2026) 115287</p><p>Xin Shao · 署名第 3 位，前 4 位作者贡献相同。个人贡献包括数据分析、方法、软件、可视化与初稿撰写。</p><a class="btn" target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1016/j.ecolind.2026.115287">查看期刊原文 ↗</a> <a class="link" target="_blank" rel="noopener noreferrer" href="https://www.sciencedirect.com/science/article/pii/S1470160X26006886/pdf#page=1">查看首页署名 ↗</a><p>DOI　10.1016/j.ecolind.2026.115287</p><a class="link" href="ops-portfolio.pdf#page=2">产品运营作品集 · 第 2 页 ↗</a></section>';
 
  const links=refs[id]?'<a class="link" href="ops-portfolio.pdf#page='+refs[id]+'">产品运营作品集 · 第 '+refs[id]+' 页 ↗</a>':'';
  let galleryBody='';
