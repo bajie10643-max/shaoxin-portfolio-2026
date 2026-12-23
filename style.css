@@ -160,3 +160,10 @@ nav{gap:12px;flex-wrap:wrap}.bar{gap:12px;flex-wrap:wrap}
 #detail .shots.studio figure:nth-child(2) a img{width:177%;max-width:none}
 #detail .shots.studio figure:nth-child(3) a img{width:100%}
 }
+
+#list .row .date{font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:normal}
+#list .row h3,#detail .story h3,#detail .title{text-wrap:balance}
+#detail .shots.forest{display:block;max-width:1060px}
+#detail .shots.forest figure{width:100%;margin:0 0 2rem}
+#detail .shots.forest figure a.zoom,#detail .shots.forest figure img{display:block;width:100%;height:auto;max-height:none}
+#detail .shots.forest figcaption{font-size:17px;line-height:1.65}
